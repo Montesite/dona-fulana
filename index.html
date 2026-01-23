@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Dona Fulana Fashion</title>
+    <meta name="description"
+        content="Moda feminina e acessórios selecionados com qualidade, conforto e sofisticação. Nossa missão é destacar a autenticidade de cada mulher, elevando a autoestima por meio de peças cuidadosamente escolhidas." />
+
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Dona Fulana Fashion" />
+    <meta property="og:description"
+        content="Moda feminina e acessórios selecionados com qualidade, conforto e sofisticação. Nossa missão é destacar a autenticidade de cada mulher, elevando a autoestima por meio de peças cuidadosamente escolhidas." />
+    <meta property="og:image" content="dona_fulana_logo-removebg-preview.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.donafulanafashion.com.br" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="dona_fulana_logo-removebg-preview.png" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;400;500&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#D6336C", // Extracted pink from the logo
+                        secondary: "#1B2A1E", // Extracted deep green from the logo
+                        "background-light": "#F9FAFB", // Crisp off-white
+                        "background-dark": "#121212", // Luxury dark
+                        "surface-light": "#FFFFFF",
+                        "surface-dark": "#1E1E1E",
+                    },
+                    fontFamily: {
+                        display: ["Playfair Display", "serif"],
+                        body: ["DM Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.125rem", // Sharp, editorial corners
+                    },
+                    spacing: {
+                        '128': '32rem',
+                    }
+                },
+            },
+        };
+    </script>
+    <style>
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .text-stroke {
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+            color: transparent;
+        }
+
+        .hover-reveal-image {
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .group:hover .hover-reveal-image {
+            transform: scale(1.05);
+        }
+
+        /* Carousel Animations */
+        /* Carousel Navigation Buttons */
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 30;
+            background: rgba(255, 255, 255, 0.9);
+            color: #1a1a1a;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .dark .nav-button {
+            background: rgba(30, 30, 30, 0.9);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .carousel-container:hover .nav-button {
+            opacity: 1;
+        }
+
+        .nav-button:hover {
+            background: #D6336C;
+            color: white;
+            box-shadow: 0 20px 25px -5px rgba(214, 51, 108, 0.3);
+        }
+
+        .nav-button.prev {
+            left: 1.5rem;
+        }
+
+        .nav-button.next {
+            right: 1.5rem;
+        }
+
+        .carousel-scroll {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .carousel-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 font-body transition-colors duration-300">
+    <nav class="fixed w-full z-50 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 transition-all duration-300"
+        style="transition: transform 0.3s ease-in-out;">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <button id="mobileMenuBtn" class="md:hidden text-gray-800 dark:text-gray-200">
+                <span class="material-icons-outlined text-3xl">menu</span>
+            </button>
+            <div class="flex items-center gap-3">
+                <img alt="Dona Fulana Fashion Logo" class="h-12 w-12 rounded-full object-cover"
+                    src="dona_fulana_logo-removebg-preview.png" />
+            </div>
+            <div class="hidden md:flex gap-8 items-center text-sm tracking-widest uppercase font-medium">
+                <a class="hover:text-primary transition-colors" href="#sobre">Sobre</a>
+                <a class="hover:text-primary transition-colors" href="#lookbook">Lookbook</a>
+                <a class="hover:text-primary transition-colors" href="vitrine.html">Vitrine</a>
+                <a class="hover:text-primary transition-colors" href="#galeria">Galeria</a>
+                <a class="hover:text-primary transition-colors" href="#contato">Contato</a>
+            </div>
+            <div class="flex gap-4 items-center">
+                <button class="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"
+                    onclick="document.documentElement.classList.toggle('dark')">
+                    <span class="material-icons-outlined text-xl">light_mode</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <header class="relative h-screen w-full overflow-hidden flex items-center justify-center">
+        <div class="absolute inset-0 parallax w-full h-full" style="background-image: url('hero.jpg');">
+            <div class="absolute inset-0 bg-black/30 dark:bg-black/50"></div>
+        </div>
+        <div class="relative z-10 text-center px-4 animate-fade-in-up">
+            <p class="text-white text-sm md:text-base tracking-[0.3em] uppercase mb-4 opacity-90">Moda &amp; Acessórios
+            </p>
+            <h1 class="font-display text-5xl md:text-7xl lg:text-9xl text-white font-bold tracking-tight mb-6">
+                Dona Fulana Fashion
+            </h1>
+            <h2 class="text-white text-lg md:text-xl lg:text-2xl font-light mb-8 max-w-4xl mx-auto leading-relaxed">
+                Nossa missão é destacar a autenticidade de cada mulher, elevando a autoestima por meio de peças
+                cuidadosamente selecionadas
+            </h2>
+            <a class="inline-block border border-white text-white px-8 py-3 text-sm tracking-widest uppercase hover:bg-white hover:text-black transition-all duration-300"
+                href="#collection">
+                Descobrir Coleção
+            </a>
+        </div>
+    </header>
+    <section class="py-24 md:py-32 px-6 bg-background-light dark:bg-background-dark" id="sobre">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-primary text-xs tracking-[0.2em] uppercase font-bold mb-6 block">Nossa História</span>
+                <h2 class="font-display text-4xl md:text-5xl text-gray-900 dark:text-white mb-4">A história da Dona
+                    Fulana Fashion</h2>
+                <div class="w-24 h-1 bg-primary mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 text-gray-700 dark:text-gray-300 leading-relaxed">
+                    <p class="text-lg">
+                        A Dona Fulana Fashion <strong>nasceu em plena pandemia.</strong> Mesmo eu estando inserida em
+                        uma área completamente diferente, sempre tive um amor enorme pela área de vendas e por gerar
+                        conexão com as pessoas.
+                    </p>
+                    <p>
+                        Trabalhei por 10 anos na minha área de formação, até que a vida me trouxe um desafio: minha mãe
+                        sofreu um acidente e foi aí que virou a chave dentro de mim e eu entendi que eu precisava estar
+                        mais perto dos meus pais e consequentemente mudar tudo na minha vida.
+                    </p>
+                    <p>
+                        Decidi voltar para a minha cidade natal Santa Maria e começar algo completamente novo:
+                        <strong>abrir a Dona Fulana Fashion.</strong>
+                    </p>
+                    <p>
+                        E foi assim que a moda entrou com força na minha vida.
+                    </p>
+                </div>
+
+                <div class="space-y-6 text-gray-700 dark:text-gray-300 leading-relaxed">
+                    <p>
+                        Da soma do meu amor por estética, das minhas formações, e da minha paixão por atender pessoas de
+                        verdade nasceu a Dona Fulana Fashion, uma loja construída com carinho, autenticidade e
+                        propósito.
+                    </p>
+                    <p>
+                        Hoje cada peça, cada atendimento carregam o meu carinho, meu cuidado e minha história.
+                    </p>
+                    <p class="text-primary font-semibold text-lg italic">
+                        E é um privilégio ter você fazendo parte dessa história.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Missão e Visão -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-20">
+                <div class="bg-white dark:bg-surface-dark p-8 rounded-sm border-l-4 border-primary">
+                    <h3 class="font-display text-2xl text-gray-900 dark:text-white mb-4">Missão</h3>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                        Nossa missão é destacar a autenticidade de cada mulher, elevando a autoestima e valorizando cada
+                        detalhe por meio de peças cuidadosamente selecionadas, que unem estilo, qualidade, conforto e
+                        sofisticação.
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-surface-dark p-8 rounded-sm border-l-4 border-secondary">
+                    <h3 class="font-display text-2xl text-gray-900 dark:text-white mb-4">Visão</h3>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                        Ser uma marca reconhecida pela autenticidade, qualidade e elegância, inspirando mulheres a se
+                        sentirem confiantes e únicas em cada escolha.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-12 px-4 md:px-8 bg-white dark:bg-[#0f0f0f]" id="lookbook">
+        <div class="max-w-7xl mx-auto mb-16 flex justify-between items-end">
+            <div>
+                <h3 class="font-display text-4xl text-gray-900 dark:text-white">Lookbook</h3>
+            </div>
+            <a class="hidden md:flex items-center gap-2 text-sm uppercase tracking-widest border-b border-black dark:border-white pb-1 hover:text-primary dark:hover:text-primary transition-colors"
+                href="vitrine.html">
+                Ver Vitrine Completa <span class="material-icons-outlined text-sm">arrow_forward</span>
+            </a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[800px] md:auto-rows-[1100px]">
+            <!-- Coluna 1 -->
+            <div class="flex flex-col gap-6 h-full">
+                <div class="flex-1 group relative overflow-hidden cursor-pointer gallery-item"
+                    data-src="galeria/destaques/1324188359512196.jpeg">
+                    <img alt="Lookbook" class="w-full h-full object-cover hover-reveal-image"
+                        src="galeria/destaques/1324188359512196.jpeg" />
+                </div>
+                <div class="h-[32%] group relative overflow-hidden cursor-pointer gallery-item"
+                    data-src="galeria/destaques/2451162035320486.jpeg">
+                    <img alt="Lookbook" class="w-full h-full object-cover hover-reveal-image"
+                        src="galeria/destaques/2451162035320486.jpeg" />
+                </div>
+                <!-- Imagem movida aqui para equilibrar -->
+                <div class="h-[45%] group relative overflow-hidden cursor-pointer gallery-item"
+                    data-src="galeria/destaques/774602621677710.jpeg">
+                    <img alt="Lookbook" class="w-full h-full object-cover hover-reveal-image"
+                        src="galeria/destaques/774602621677710.jpeg" />
+                </div>
+            </div>
+
+            <!-- Coluna 2 -->
+            <div class="flex flex-col gap-6 h-full">
+                <div
+                    class="h-[25%] group relative overflow-hidden cursor-pointer bg-secondary flex items-center justify-center p-8">
+                    <div class="text-center">
+                        <span class="block text-primary text-4xl font-display mb-2">"</span>
+                        <p class="text-white/80 font-display text-lg italic leading-relaxed">A moda passa, o estilo
+                            permanece eterno.</p>
+                    </div>
+                </div>
+                <div class="flex-1 group relative overflow-hidden cursor-pointer gallery-item"
+                    data-src="galeria/destaques/2598358103871201.jpeg">
+                    <img alt="Lookbook" class="w-full h-full object-cover hover-reveal-image"
+                        src="galeria/destaques/2598358103871201.jpeg" />
+                </div>
+                <div class="h-[40%] group relative overflow-hidden cursor-pointer gallery-item"
+                    data-src="galeria/destaques/838683672499268.jpeg">
+                    <img alt="Lookbook" class="w-full h-full object-cover hover-reveal-image"
+                        src="galeria/destaques/838683672499268.jpeg" />
+                </div>
+            </div>
+
+            <!-- Coluna 3 -->
+            <div class="flex flex-col gap-6 h-full">
+                <div class="flex-1 group relative overflow-hidden cursor-pointer gallery-item"
+                    data-src="galeria/destaques/845997344875106.jpeg">
+                    <img alt="Lookbook"
+                        class="w-full h-full object-cover hover-reveal-image transition-all duration-500"
+                        src="galeria/destaques/845997344875106.jpeg" />
+                </div>
+                <div class="h-[35%] group relative overflow-hidden cursor-pointer gallery-item"
+                    data-src="galeria/destaques/934223215594654.jpeg">
+                    <img alt="Lookbook" class="w-full h-full object-cover hover-reveal-image"
+                        src="galeria/destaques/934223215594654.jpeg" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Galeria de Acessórios -->
+    <section class="py-24 px-6 bg-white dark:bg-[#0f0f0f] overflow-hidden" id="galeria">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-16 gap-6">
+                <div class="text-center md:text-left">
+                    <span class="text-primary text-xs tracking-[0.2em] uppercase font-bold mb-6 block">Nossos
+                        Acessórios</span>
+                    <h2 class="font-display text-4xl md:text-5xl text-gray-900 dark:text-white mb-4">Galeria de estilo
+                    </h2>
+                    <div class="w-24 h-1 bg-primary mx-auto md:mx-0"></div>
+                </div>
+                <a href="vitrine.html"
+                    class="inline-flex items-center gap-2 bg-primary text-white px-8 py-4 text-sm tracking-widest uppercase hover:bg-black transition-all duration-300">
+                    Ver Vitrine Completa <span class="material-icons-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+
+            <!-- Carousel 1 - Scrolling Left -->
+            <div class="carousel-container mb-8 relative group">
+                <button class="nav-button prev" onclick="moveCarousel('carousel1', -1)">
+                    <span class="material-icons-outlined">chevron_left</span>
+                </button>
+                <button class="nav-button next" onclick="moveCarousel('carousel1', 1)">
+                    <span class="material-icons-outlined">chevron_right</span>
+                </button>
+                <div id="carousel1" class="carousel-scroll">
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/1198797805219558.jpeg">
+                        <img alt="Brinco dourado coração"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/1198797805219558.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/1213586966946691.jpeg">
+                        <img alt="Conjunto estrela do mar"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/1213586966946691.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/1220487406858723.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/1220487406858723.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/1241720564553112.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/1241720564553112.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/1246828717299139.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/1246828717299139.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/1368871274516811.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/1368871274516811.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/1392461595472460.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/1392461595472460.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/1558252702124751.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/1558252702124751.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/1560027225033635.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/1560027225033635.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/1570317864208762.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/1570317864208762.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/1950584819171478.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/1950584819171478.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/2087594105338193.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/2087594105338193.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/2249090708913868.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/2249090708913868.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/25599804656343202.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/25599804656343202.jpeg" />
+                    </div>
+                    <!-- Duplicate for seamless loop -->
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/1198797805219558.jpeg">
+                        <img alt="Brinco dourado coração"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/1198797805219558.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/1213586966946691.jpeg">
+                        <img alt="Conjunto estrela do mar"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/1213586966946691.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/1220487406858723.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/1220487406858723.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/1241720564553112.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/1241720564553112.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/1246828717299139.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/1246828717299139.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/1368871274516811.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/1368871274516811.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/1392461595472460.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/1392461595472460.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/1558252702124751.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/1558252702124751.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/1560027225033635.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/1560027225033635.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/1570317864208762.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/1570317864208762.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/1950584819171478.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/1950584819171478.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/2087594105338193.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/2087594105338193.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/2249090708913868.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/2249090708913868.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/25599804656343202.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/25599804656343202.jpeg" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carousel 2 - Scrolling Right -->
+            <div class="carousel-container relative group">
+                <button class="nav-button prev" onclick="moveCarousel('carousel2', -1)">
+                    <span class="material-icons-outlined">chevron_left</span>
+                </button>
+                <button class="nav-button next" onclick="moveCarousel('carousel2', 1)">
+                    <span class="material-icons-outlined">chevron_right</span>
+                </button>
+                <div id="carousel2" class="carousel-scroll">
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/26399849032933345.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/26399849032933345.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/2701263490253548.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/2701263490253548.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/33341911148757057.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/33341911148757057.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/34052485771009445.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/34052485771009445.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/704597869253614.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/704597869253614.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/735153795987758.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/735153795987758.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/743963128765592.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/743963128765592.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/748037035016193.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/748037035016193.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/778868551186076.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/778868551186076.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/867109942857843.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/867109942857843.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/874686185156548.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/874686185156548.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/880871348249006.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/880871348249006.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/897414846550966.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/897414846550966.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/898261699268947.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/898261699268947.jpeg" />
+                    </div>
+                    <!-- Duplicate for seamless loop -->
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/26399849032933345.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/26399849032933345.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/2701263490253548.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/2701263490253548.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/33341911148757057.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/33341911148757057.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/34052485771009445.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/34052485771009445.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/704597869253614.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/704597869253614.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/735153795987758.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/735153795987758.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/743963128765592.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/743963128765592.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/748037035016193.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/748037035016193.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/778868551186076.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/778868551186076.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/867109942857843.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/867109942857843.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/874686185156548.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/874686185156548.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/880871348249006.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/880871348249006.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/897414846550966.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/897414846550966.jpeg" />
+                    </div>
+                    <div class="flex-shrink-0 w-72 h-[500px] relative overflow-hidden cursor-pointer gallery-item"
+                        data-src="galeria/898261699268947.jpeg">
+                        <img alt="Acessório fashion"
+                            class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                            src="galeria/898261699268947.jpeg" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Image Viewing -->
+    <div id="imageModal" class="modal">
+        <span class="absolute top-4 right-4 text-white text-4xl cursor-pointer z-10"
+            onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden fixed inset-0 bg-background-light dark:bg-background-dark z-40 md:hidden">
+        <div
+            class="flex flex-col items-center justify-center h-full gap-8 text-2xl tracking-widest uppercase font-medium">
+            <a class="hover:text-primary transition-colors" href="#sobre" onclick="closeMobileMenu()">Sobre</a>
+            <a class="hover:text-primary transition-colors" href="#lookbook" onclick="closeMobileMenu()">Lookbook</a>
+            <a class="hover:text-primary transition-colors" href="vitrine.html" onclick="closeMobileMenu()">Vitrine</a>
+            <a class="hover:text-primary transition-colors" href="#galeria" onclick="closeMobileMenu()">Galeria</a>
+            <a class="hover:text-primary transition-colors" href="#contato" onclick="closeMobileMenu()">Contato</a>
+        </div>
+    </div>
+
+    <!-- Contato com Mapa -->
+    <section class="py-24 px-6 bg-background-light dark:bg-background-dark" id="contato">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-primary text-xs tracking-[0.2em] uppercase font-bold mb-6 block">Fale Conosco</span>
+                <h2 class="font-display text-4xl md:text-5xl text-gray-900 dark:text-white mb-4">Visite nossa loja</h2>
+                <div class="w-24 h-1 bg-primary mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="font-display text-2xl text-gray-900 dark:text-white mb-4">Informações de contato</h3>
+                        <div class="space-y-4 text-gray-700 dark:text-gray-300">
+                            <div class="flex items-start gap-3">
+                                <span class="material-icons-outlined text-primary mt-1">place</span>
+                                <div>
+                                    <p class="font-semibold">Endereço</p>
+                                    <p>Presidente Vargas 2067, sala 801</p>
+                                    <p>Santa Maria, RS</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="material-icons-outlined text-primary mt-1">schedule</span>
+                                <div>
+                                    <p class="font-semibold">Horário de atendimento</p>
+                                    <p>Segunda a sexta: 9h às 19h</p>
+                                    <p>Sábado: 10h às 16h</p>
+                                    <p class="text-sm text-primary italic mt-1">Atendimento personalizado com horário
+                                        marcado</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="material-icons-outlined text-primary mt-1">email</span>
+                                <div>
+                                    <p class="font-semibold">E-mail</p>
+                                    <a href="mailto:studioluizmann@outlook.com"
+                                        class="text-primary hover:underline">studioluizmann@outlook.com</a>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="material-icons-outlined text-primary mt-1">photo_camera</span>
+                                <div>
+                                    <p class="font-semibold">Instagram</p>
+                                    <a href="https://www.instagram.com/donafulana_fashion" target="_blank"
+                                        class="text-primary hover:underline">@donafulana_fashion</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="h-96 rounded-sm overflow-hidden shadow-lg">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3465.9262982386635!2d-53.8087351!3d-29.692916399999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9503cb6eb8b190a3%3A0x140264f8a3318286!2sAv.%20Pres.%20Vargas%2C%202067%20-%20Centro%2C%20Santa%20Maria%20-%20RS%2C%2097015-513!5e0!3m2!1spt-BR!2sbr!4v1769006041064!5m2!1spt-BR!2sbr"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-secondary text-white pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-6 pb-16">
+            <div class="md:col-span-4">
+                <div class="flex flex-col items-center mb-6">
+                    <img alt="Dona Fulana Fashion Logo" class="h-20 w-20 rounded-full object-cover mb-4"
+                        src="dona_fulana_logo-removebg-preview.png" />
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Redefinindo a moda com sofisticação e propósito. Peças exclusivas para quem entende que
+                        vestir-se é
+                        uma forma de arte.
+                    </p>
+                    <div class="flex gap-6">
+                        <a class="text-gray-400 hover:text-primary transition-colors"
+                            href="https://www.instagram.com/donafulana_fashion" target="_blank"
+                            rel="noopener noreferrer" title="Instagram">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                        </a>
+                        <a class="text-gray-400 hover:text-primary transition-colors"
+                            href="mailto:studioluizmann@outlook.com" title="Email">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="max-w-7xl mx-auto px-6 text-center">
+                    <div
+                        class="flex flex-wrap justify-center gap-8 mb-12 text-sm tracking-widest uppercase font-medium">
+                        <a class="hover:text-primary transition-colors" href="#sobre">Sobre</a>
+                        <a class="hover:text-primary transition-colors" href="#lookbook">Lookbook</a>
+                        <a class="hover:text-primary transition-colors" href="vitrine.html">Vitrine</a>
+                        <a class="hover:text-primary transition-colors" href="#galeria">Galeria</a>
+                        <a class="hover:text-primary transition-colors" href="#contato">Contato</a>
+                    </div>
+                    <div class="border-t border-white/10 pt-8">
+                        <div class="flex flex-col md:flex-row justify-center items-center gap-4 text-xs text-gray-500">
+                            <p>© 2026 Dona Fulana Fashion. Todos os direitos reservados.</p>
+                        </div>
+                    </div>
+                </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/5555999999999" target="_blank" rel="noopener noreferrer"
+        class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-[#20BA5A] transition-colors"
+        aria-label="Fale conosco no WhatsApp">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+            <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+        </svg>
+    </a>
+
+    <!-- Rodapé MonteSite - Atualização Automática -->
+    <div id="montesite-footer-badge"></div>
+    <script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>
+
+    <!-- JavaScript for Mobile Menu and Image Modal -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Image Modal
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', function () {
+                modal.classList.add('active');
+                modalImg.src = this.getAttribute('data-src');
+            });
+        });
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        // Close modal on click outside image
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Close modal on ESC key
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeMobileMenu();
+            }
+        });
+
+        // Dark mode toggle
+        const darkModeToggle = document.querySelector('[data-dark-mode-toggle]');
+        if (darkModeToggle) {
+            darkModeToggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+            });
+        }
+
+        // Header Reveal on Scroll
+        let lastScrollTop = 0;
+        const header = document.querySelector('nav');
+        const scrollThreshold = 100; // Minimum scroll before hiding header
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+            if (scrollTop > scrollThreshold) {
+                if (scrollTop > lastScrollTop) {
+                    // Scrolling down - hide header
+                    header.style.transform = 'translateY(-100%)';
+                } else {
+                    // Scrolling up - show header
+                    header.style.transform = 'translateY(0)';
+                }
+            } else {
+                // At top of page - always show header
+                header.style.transform = 'translateY(0)';
+            }
+
+            lastScrollTop = scrollTop;
+        });
+
+        // Carousel Auto-scroll and Manual Navigation
+        function initCarousel(id, speed) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const container = el.closest('.carousel-container');
+
+            let isPaused = false;
+            container.addEventListener('mouseenter', () => isPaused = true);
+            container.addEventListener('mouseleave', () => isPaused = false);
+            container.addEventListener('touchstart', () => isPaused = true);
+
+            function autoScroll() {
+                if (!isPaused) {
+                    el.scrollLeft += speed;
+                    if (speed > 0 && el.scrollLeft >= el.scrollWidth / 2) {
+                        el.scrollLeft = 0;
+                    } else if (speed < 0 && el.scrollLeft <= 0) {
+                        el.scrollLeft = el.scrollWidth / 2;
+                    }
+                }
+                requestAnimationFrame(autoScroll);
+            }
+            autoScroll();
+        }
+
+        function moveCarousel(id, direction) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const scrollAmount = 300 * direction;
+            el.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        }
+
+        // Fix carousel initialization
+        window.addEventListener('load', () => {
+            initCarousel('carousel1', 1);
+            initCarousel('carousel2', -1);
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demonstração de Vitrine - Dona Fulana Fashion</title>
+    <meta name="description" content="Confira nossa vitrine completa de produtos">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet" />
+    <link href="index.css" rel="stylesheet">
+    <style>
+        html,
+        body {
+            overflow: hidden;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        #vitrine-iframe {
+            position: fixed;
+            top: 80px;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            height: calc(100vh - 80px);
+            border: none;
+            z-index: 0;
+        }
+    </style>
+</head>
+
+<body class="bg-white">
+    <!-- Header (80px) -->
+    <header
+        class="fixed top-0 left-0 right-0 h-20 w-full bg-white border-b border-gray-100 flex items-center px-6 z-10">
+        <div class="max-w-7xl mx-auto w-full flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <img alt="Dona Fulana Fashion Logo" class="h-12 w-12 rounded-full object-cover"
+                    src="dona_fulana_logo-removebg-preview.png" />
+                <span class="font-display text-xl font-semibold text-gray-900 tracking-tight">Dona Fulana Fashion</span>
+            </div>
+            <a href="index.html"
+                class="text-sm font-medium text-gray-600 hover:text-black transition-colors uppercase tracking-widest">
+                Voltar ao Início
+            </a>
+        </div>
+    </header>
+
+    <!-- Iframe Section -->
+    <iframe id="vitrine-iframe" src="https://luizamann.egestor.com.br/vitrine/" title="Vitrine de Produtos">
+    </iframe>
+
+</body>
+
+</html>
